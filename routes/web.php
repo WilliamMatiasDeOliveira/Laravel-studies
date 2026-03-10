@@ -37,6 +37,8 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+Route::get("/nova-pagina-publica", [MainController::class, "novaPaginaPublica"]);
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -51,4 +53,5 @@ require __DIR__ . '/auth.php';
 Route::middleware("auth")->group(function () {
 
     Route::get("/nova-pagina", [MainController::class, 'novaPagina'])->name("nova-pagina");
+    Route::get("/testes", [MainController::class, 'testes'])->name('testes');
 });
